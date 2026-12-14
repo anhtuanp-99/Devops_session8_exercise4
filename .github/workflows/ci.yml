@@ -29,8 +29,8 @@ jobs:
           OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           IMAGE="ghcr.io/${OWNER}/payment-service:1.0.0"
           docker run -d --name payment-verify -p 8080:8080 "$IMAGE"
-          sleep 5
-          docker ps | grep payment-verify
+          sleep 3
+          docker ps -a --filter "name=payment-verify"
           docker logs payment-verify
 
       - name: Cleanup Container
